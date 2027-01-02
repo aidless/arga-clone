@@ -1,3 +1,4 @@
+# Stagger monthly version checks in UTC. Security updates keep their separate queue.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -9,15 +10,37 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      github-actions-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
+      github-actions-remaining:
+        applies-to: version-updates
+        patterns: ["*"]
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "7 2 20 * *"
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
   - package-ecosystem: "pip"
     groups:
       pip-routine:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      pip-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
+      pip-remaining:
+        applies-to: version-updates
+        patterns: ["*"]
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "7 3 3 * *"
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
